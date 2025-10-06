@@ -2,9 +2,6 @@ const { init, render_template } = window.xlsxHandlebars;
 
 init();
 
-// https://501351981.github.io/vue-office/examples/docs/guide/js-preview.html
-console.log(window.jsPreviewExcel);
-
 const fileInputEl = document.getElementById("fileInput");
 
 const xlsxPreview0El = document.getElementById("xlsxPreview0");
@@ -16,6 +13,27 @@ const msgDivEl = document.getElementById("msgDiv");
 const downloadButtonEl = document.getElementById("downloadButton");
 
 let restultArrayBuffer = null;
+
+function downloadTemplate() {
+  const file = fileInputEl.files[0];
+  if (!file) {
+    const a = document.createElement('a');
+    a.href = 'examples/template.xlsx';
+    a.download = 'template.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } else {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name || 'template.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+}
 
 async function processFile() {
   
