@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xlsx-handlebas Demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./js-preview-excel/index.css">
+  <script src="./js-preview-excel/index.umd.js"></script>
+  
+  <script type="module">
+    import init, { initSync, render_template } from "./xlsx-handlebars/xlsx_handlebars.js";
+    window.xlsxHandlebars = { init, render_template };
+  </script>
+  
+  <script src="./index.js" defer></script>
+</head>
+<body>
+  <div
+    class="container_div"
+  >
+    
+    <div
+      class="top_div"
+    >
+      <a
+        href="https://github.com/sail-sail/xlsx-handlebars"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        xlsx-handlebars
+      </a>
+    </div>
+    
+    <div
+      class="bottom_div"
+    >
+      
+      <div
+        class="left_div"
+      >
+        <div
+          style="
+            margin-left: 8px;
+          "
+        >
+          <input
+            type="file"
+            id="fileInput"
+            accept=".xlsx,.xlsm"
+            onchange="processFile()"
+          />
+        </div>
+        
+        <div
+          id="xlsxPreview0"
+          style="
+            flex: 1 0 0;
+            overflow: auto;
+            margin-top: 8px;
+          "
+        >
+          
+        </div>
+        
+      </div>
+      
+      <div
+        class="center_div"
+      >
+        
+        <textarea
+          id="jsonInput"
+          placeholder="请输入 JSON 数据"
+          style="
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            resize: none;
+            padding: 8px;
+          "
+          onchange="processFile()"
+        ></textarea>
+        
+      </div>
+      
+      <div
+        class="right_div"
+      >
+        
+        <div
+          id="msgDiv"
+        >
+          
+        </div>
+        
+        <button
+          id="downloadButton"
+          onclick="downloadRenderedExcel()"
+          style="
+            margin-top: 28px;
+            padding: 8px 16px;
+            font-size: 16px;
+            cursor: pointer;
+          "
+        >
+          Download Rendered Excel
+        </button>
+        
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</body>
+</html>
